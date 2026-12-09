@@ -14,11 +14,13 @@ in.
 The tenant guide's *Before You Start* has the detail; in short:
 
 1. **Your development environment:** a macOS, Linux or Windows computer with Wi-Fi, and Terraform.
-   The provider and two scripts come from the tenant downloads site. Once you are on `DVNTM-TD`, in
-   a working directory (your tenant repository is cloned inside it, below):
+   The provider and two scripts come from the tenant downloads site; the Deevnet Root CA comes
+   from the Deevnet docs, over ordinary HTTPS. (A setup bundle from the operator already holds the
+   root, and its card may carry the tools too: its walkthrough says so.) Once you are on `DVNTM-TD`,
+   in a working directory (your tenant repository is cloned inside it, below):
 
    ```bash
-   curl -fsSLk -O https://downloads.mobile.deevnet.net/deevnet-root-ca.pem
+   curl -fsSL -O https://deevnet.github.io/deevnet-docs/pki/deevnet-root-ca.pem
    openssl x509 -in deevnet-root-ca.pem -noout -fingerprint -sha256    # check it against Before You Start
    curl -fsSL --cacert deevnet-root-ca.pem -O https://downloads.mobile.deevnet.net/scripts/install-provider.sh
    curl -fsSL --cacert deevnet-root-ca.pem -O https://downloads.mobile.deevnet.net/scripts/tenant-check.sh
@@ -28,7 +30,7 @@ The tenant guide's *Before You Start* has the detail; in short:
    On Windows, in PowerShell (or under WSL2, the lines above as they are):
 
    ```powershell
-   curl.exe -fsSLk -O https://downloads.mobile.deevnet.net/deevnet-root-ca.pem
+   curl.exe -fsSL -O https://deevnet.github.io/deevnet-docs/pki/deevnet-root-ca.pem
    $c = [Security.Cryptography.X509Certificates.X509Certificate2]::new("$PWD\deevnet-root-ca.pem")
    [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($c.RawData))   # check it
    curl.exe -fsSL --ssl-revoke-best-effort --cacert deevnet-root-ca.pem -O https://downloads.mobile.deevnet.net/scripts/install-provider.ps1
